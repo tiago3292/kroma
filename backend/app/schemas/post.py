@@ -8,23 +8,23 @@ class Status(str, Enum):
     PUBLISHED = "publicado"
     FAILED = "falhou"
 
-class PostBase(BaseModel):
-    topic: str
-    caption: str
+class PostCreate(BaseModel):
+    image_prompt: str
+    text_prompt: str
 
-class PostCreate(PostBase):
-    pass
-
-class PostResponse(PostBase):
-    id: str
-    image_path: str | None = None
+class PostResponse(BaseModel):
+    id: int
+    image_prompt: str
+    text_prompt: str
+    image: str
+    text: str
     scheduled_at: datetime | None = None
-    status: Status | None = Status.DRAFT
+    status: Status
     created_at: datetime
     author_id: int
 
     model_config = {"from_attributes": True}
 
 class PostUpdate(BaseModel):
-    topic: str | None = None
-    caption: str | None = None
+    scheduled_at: datetime
+    status: Status

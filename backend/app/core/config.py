@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     algorithm: str = Field(default=..., alias="ALGORITHM")
     access_token_expire_minutes: int = Field(default=..., alias="ACCESS_TOKEN_EXPIRE_MINUTES")
     gemini_api_key: str = Field(default=..., alias="GEMINI_API_KEY")
+    hf_token: str = Field(default=..., alias="HF_TOKEN")
 
     model_config = SettingsConfigDict(
         env_file=(".env", "../.env"),
