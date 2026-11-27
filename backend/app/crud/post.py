@@ -8,11 +8,11 @@ from app.services.ai_service import gemini_text, gradio_image
 
 def create_post(post: PostCreate, author: User, db: Session,):
     # Variáveis de teste
-    #text_generation = "texto criado"
-    #image_generation = "imagem criada"
+    text_generation = "texto criado"
+    image_generation = "imagem criada"
 
-    text_generation = gemini_text(post.text_prompt)
-    image_generation = gradio_image(post.image_prompt)
+    #text_generation = gemini_text(post.text_prompt)
+    #image_generation = gradio_image(post.image_prompt)
 
     new_post = Post(
         image_prompt=post.image_prompt,
