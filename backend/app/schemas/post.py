@@ -26,5 +26,6 @@ class PostResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 class PostUpdate(BaseModel):
+    text: str
     scheduled_at: datetime
     status: Status

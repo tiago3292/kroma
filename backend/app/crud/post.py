@@ -51,7 +51,8 @@ def patch_posts(post_id: int, updated_post: PostUpdate, author: User, db: Sessio
         raise HTTPException(status_code=404, detail="Post not found.")
     if post.author_id != author.id:
         raise HTTPException(status_code=403, detail="Access denied.")
-    
+
+    post.text = updated_post.text
     post.scheduled_at = updated_post.scheduled_at
     post.status = Status.SCHEDULED
 
