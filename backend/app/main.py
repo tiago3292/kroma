@@ -7,10 +7,12 @@ from app.db.session import engine
 from app.api.routes import auth, users, posts
 from app.core.config import settings
 import app.models
+from app.core.scheduler import lifespan
 
 app = FastAPI(
     title="Kroma",
-    description="Planejador de conteúdo para redes sociais com IA"
+    description="Planejador de conteúdo para redes sociais com IA",
+    lifespan=lifespan,
 )
 
 allowed_origins = [
